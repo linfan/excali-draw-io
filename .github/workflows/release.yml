@@ -34,9 +34,10 @@ jobs:
           - name: macOS
             os: macos-latest
             artifact: macos-installers
-            tauri_args: --target universal-apple-darwin
+            tauri_args: ''
             bundles: |
-              src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+              src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+              src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
 
     steps:
       - name: Checkout
@@ -78,8 +79,16 @@ jobs:
         run: npm ci
 
       - name: Build installers
+        if: matrix.name != 'macOS'
         shell: bash
         run: npm run tauri -- build ${{ matrix.tauri_args }}
+
+      - name: Build macOS installers
+        if: matrix.name == 'macOS'
+        shell: bash
+        run: |
+          npm run tauri -- build --target aarch64-apple-darwin
+          npm run tauri -- build --target x86_64-apple-darwin
 
       - name: Upload installers
         uses: actions/upload-artifact@v4
