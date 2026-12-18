@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ExcaliDrawio",
+  "version": "0.1.0",
+  "identifier": "app.excalidrawio.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ExcaliDrawio",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 980,
+        "minHeight": 620,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "Excalidraw 与 draw.io 图表本地编辑器",
+    "longDescription": "基于 Tauri 的本地桌面应用，可直接打开、编辑并保存 .excalidraw 与 .drawio 文件，支持多标签页和目录文件树管理。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["excalidraw"],
+        "name": "Excalidraw Drawing",
+        "description": "Excalidraw 场景文件",
+        "role": "Editor",
+        "mimeType": "application/x-excalidraw",
+        "rank": "Default",
+        "exportedType": {
+          "identifier": "app.excalidrawio.excalidraw",
+          "conformsTo": ["public.json", "public.data"]
+        }
+      },
+      {
+        "ext": ["drawio"],
+        "name": "draw.io Diagram",
+        "description": "draw.io 图表文件",
+        "role": "Editor",
+        "mimeType": "application/x-drawio",
+        "rank": "Default",
+        "exportedType": {
+          "identifier": "app.excalidrawio.drawio",
+          "conformsTo": ["public.xml", "public.data"]
+        }
+      }
+    ],
+    "linux": {
+      "deb": {
+        "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0", "shared-mime-info"],
+        "files": {
+          "/usr/share/mime/packages/excalidrawio.xml": "linux/excalidrawio-mime.xml"
+        }
+      },
+      "rpm": {
+        "files": {
+          "/usr/share/mime/packages/excalidrawio.xml": "linux/excalidrawio-mime.xml"
+        }
+      }
+    }
+  }
+}
